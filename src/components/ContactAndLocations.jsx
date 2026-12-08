@@ -47,8 +47,8 @@ export default function ContactAndLocations() {
           </p>
         </AnimatedSection>
 
-        {/* 3 Global Location Cards in Card3D */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 sm:mb-16 w-full">
+        {/* Global Location Cards in Card3D */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12 sm:mb-16 w-full">
           {officeLocations.map((loc, idx) => (
             <Card3D
               key={idx}
@@ -77,10 +77,12 @@ export default function ContactAndLocations() {
                 </p>
 
                 <div className="space-y-3.5 text-xs text-slate-300">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin size={16} className="text-[#85cc38] shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">{loc.address}</span>
-                  </div>
+                  {loc.address && (
+                    <div className="flex items-start gap-2.5">
+                      <MapPin size={16} className="text-[#85cc38] shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{loc.address}</span>
+                    </div>
+                  )}
 
                   <div className="flex items-center gap-2.5">
                     <Phone size={15} className="text-[#85cc38] shrink-0" />
@@ -187,7 +189,6 @@ export default function ContactAndLocations() {
                     >
                       <option value="Bengaluru (Headquarters)">Bengaluru HQ (India)</option>
                       <option value="Dubai (Corporate Branch)">Dubai LLC (U.A.E)</option>
-                      <option value="Mangaluru (Regional Center)">Mangaluru Center (India)</option>
                     </select>
                   </div>
                 </div>
@@ -284,12 +285,6 @@ export default function ContactAndLocations() {
                   <span>🇮🇳 Bengaluru HQ:</span>
                   <a href={`tel:${companyInfo.phones.india.replace(/[^+\d]/g, '')}`} className="font-mono text-white font-bold hover:text-[#85cc38]">
                     {companyInfo.phones.india}
-                  </a>
-                </div>
-                <div className="flex items-center justify-between text-xs text-slate-300 font-medium">
-                  <span>🇮🇳 Mangaluru Desk:</span>
-                  <a href={`tel:${companyInfo.phones.mangaluru.replace(/[^+\d]/g, '')}`} className="font-mono text-white font-bold hover:text-[#85cc38]">
-                    {companyInfo.phones.mangaluru}
                   </a>
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-300 font-medium">

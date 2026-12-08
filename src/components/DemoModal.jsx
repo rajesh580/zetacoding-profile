@@ -158,7 +158,6 @@ export default function DemoModal({ isOpen, onClose, selectedProduct }) {
                   >
                     <option value="Dubai Office (UAE)">Dubai Corporate Office (UAE)</option>
                     <option value="Bengaluru HQ (India)">Bengaluru HQ (India)</option>
-                    <option value="Mangaluru Branch (India)">Mangaluru Branch (India)</option>
                   </select>
                 </div>
               </div>

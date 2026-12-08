@@ -67,7 +67,7 @@ export default function LiveAIChatbotWidget() {
     } 
     
     if (q.includes('dubai') || q.includes('bengaluru') || q.includes('contact') || q.includes('phone') || q.includes('office') || q.includes('email')) {
-      return `🌐 **Global Office Coordinates**:\n\n• 🇮🇳 **Bengaluru HQ**: ${companyInfo.phones.india} (Rajanukunte, Bangalore)\n• 🇦🇪 **Dubai LLC Office**: ${companyInfo.phones.uae} (Deira, Dubai, UAE)\n• 🇮🇳 **Mangaluru Center**: City Point, Kodialbail, Mangaluru\n• ✉️ **Email**: ${companyInfo.emails.primary}`;
+      return `🌐 **Global Office Coordinates**:\n\n• 🇮🇳 **Bengaluru HQ**: ${companyInfo.phones.india} (Rajanukunte, Bangalore)\n• 🇦🇪 **Dubai LLC Office**: ${companyInfo.phones.uae} (Deira, Dubai, UAE)\n• ✉️ **Email**: ${companyInfo.emails.primary}`;
     }
 
     if (q.includes('web') || q.includes('app') || q.includes('custom') || q.includes('dev') || q.includes('react') || q.includes('flutter')) {

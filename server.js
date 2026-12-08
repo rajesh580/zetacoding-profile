@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve built frontend static assets from 'dist'
 const distPath = path.join(__dirname, 'dist');
+const indexHtmlPath = path.join(distPath, 'index.html');
 app.use(express.static(distPath, {
   maxAge: '1d',
   setHeaders: (res, filePath) => {
@@ -139,7 +141,12 @@ app.post('/api/contact', async (req, res) => {
 // ==========================================
 // Any non-API request serves the React app's index.html
 app.get('{*path}', (req, res) => {
-  res.sendFile(path.join(distPath, 'index.html'));
+  if (!fs.existsSync(indexHtmlPath)) {
+    return res.status(503).send(
+      'Frontend build not found (dist/index.html). Run "npm run build" first, or use "npm run dev" for development.'
+    );
+  }
+  res.sendFile(indexHtmlPath);
 });
 
 // Start Server (only when not running inside Vercel serverless functions)
@@ -149,6 +156,9 @@ if (!process.env.VERCEL) {
     console.log(`🚀 ZETACODING Server running on Port: ${PORT}`);
     console.log(`🌐 Local URL: http://localhost:${PORT}`);
     console.log(`📦 Serving static files from: ${distPath}`);
+    if (!fs.existsSync(indexHtmlPath)) {
+      console.warn(`⚠️  Missing ${indexHtmlPath}. Run "npm run build" before starting the server.`);
+    }
     console.log(`==============================================`);
   });
 }

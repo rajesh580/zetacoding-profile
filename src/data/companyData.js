@@ -10,18 +10,9 @@ export const companyInfo = {
     indiaHQ: {
       name: "ZETACODING INNOVATIVE SOLUTIONS",
       type: "Indian Registered Partnership / MSME Enterprise",
-      address: "1st Floor, Above Pai Vista, Opp. Rail Wheel Factory, Bengaluru, Karnataka, India - 560064",
       phone: "+91 8867845719",
       email: "info@zetacoding.com",
       status: "Headquarters (India)"
-    },
-    mangaluruBranch: {
-      name: "ZETACODING INNOVATIVE SOLUTIONS (Branch)",
-      type: "Regional Development & Engineering Center",
-      address: "Ground Floor, City Centre Mall / KS Rao Road, Mangaluru, Karnataka, India - 575001",
-      phone: "+91 8242984028",
-      email: "mangaluru@zetacoding.com",
-      status: "Regional Hub"
     },
     uaeLLC: {
       name: "ZETACODING INFORMATION TECHNOLOGY L.L.C",
@@ -34,7 +25,6 @@ export const companyInfo = {
   },
   phones: {
     india: "+91 8867845719",
-    mangaluru: "+91 8242984028",
     uae: "+971 563 140 1786"
   },
   whatsapp: {
@@ -790,20 +780,8 @@ export const officeLocations = [
     flag: "🇮🇳",
     badge: "HQ",
     type: "Engineering Headquarters & Innovation Lab",
-    address: "1st Floor, Above Pai Vista, Opp. Rail Wheel Factory, Bengaluru, Karnataka, India - 560064",
     phone: "+91 8867845719",
     email: "info@zetacoding.com",
-    whatsapp: "918867845719"
-  },
-  {
-    city: "Mangaluru Branch",
-    country: "India",
-    flag: "🇮🇳",
-    badge: "Regional Hub",
-    type: "Software Development & Regional Training Center",
-    address: "Ground Floor, City Centre Mall / KS Rao Road, Mangaluru, Karnataka, India - 575001",
-    phone: "+91 8242984028",
-    email: "mangaluru@zetacoding.com",
     whatsapp: "918867845719"
   },
   {
